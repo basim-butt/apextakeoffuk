@@ -206,7 +206,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="specs-table-wrapper">
+          <div className="specs-table-container">
             <table className="specs-table">
               <thead>
                 <tr>
@@ -220,7 +220,7 @@ export default function ServicesPage() {
                 {deliverableSpecs.map((spec, i) => (
                   <tr key={i}>
                     <td><strong>{spec.deliverable}</strong></td>
-                    <td><span className="format-badge">{spec.format}</span></td>
+                    <td><code>{spec.format}</code></td>
                     <td>{spec.standard}</td>
                     <td>{spec.usage}</td>
                   </tr>

@@ -41,13 +41,13 @@ export default function Footer() {
           <div>
             <h4 className="footer-col-title">Trade Packages</h4>
             <ul className="footer-links-list">
-              <li><Link to="/trades#groundworks">Group 1 — Groundworks & Civils</Link></li>
-              <li><Link to="/trades#rc-frame">Group 2 — Substructure & Concrete Frames</Link></li>
-              <li><Link to="/trades#steelwork">Group 3 — Structural Steel & Metalwork</Link></li>
-              <li><Link to="/trades#facades">Group 4 — Facades, Cladding & Masonry</Link></li>
-              <li><Link to="/trades#roofing">Group 4 — Commercial Roofing & Waterproofing</Link></li>
-              <li><Link to="/trades#fitout">Group 4 — Architectural Drylining & Fit-Out</Link></li>
-              <li><Link to="/trades#mep">Group 5 — M&E Building Services</Link></li>
+              <li><Link to="/trades#groundworks">Sec 5–10 — Groundworks &amp; Civils</Link></li>
+              <li><Link to="/trades#rc-frame">Sec 11–13 — Substructure &amp; Concrete Frames</Link></li>
+              <li><Link to="/trades#steelwork">Sec 15 &amp; 26 — Structural Steel &amp; Metalwork</Link></li>
+              <li><Link to="/trades#facades">Sec 14 &amp; 21 — Facades, Cladding &amp; Masonry</Link></li>
+              <li><Link to="/trades#roofing">Sec 17–19 — Commercial Roofing &amp; Waterproofing</Link></li>
+              <li><Link to="/trades#fitout">Sec 20, 28 &amp; 30 — Drylining &amp; Fit-Out</Link></li>
+              <li><Link to="/trades#mep">Sec 38–41 — M&amp;E Building Services</Link></li>
             </ul>
           </div>
 

@@ -12,9 +12,9 @@ export default function PrivacyPolicyPage() {
             <span className="breadcrumb-current">Privacy Policy</span>
           </nav>
           <div className="subpage-hero-content">
-            <span className="subpage-badge">UK GDPR &amp; Commercial Security</span>
+            <span className="section-tag">UK GDPR &amp; Commercial Security</span>
             <h1 className="subpage-hero-title">Privacy Policy &amp; Tender Confidentiality</h1>
-            <p className="subpage-hero-subtitle">
+            <p className="subpage-hero-desc">
               How Apex Takeoff UK handles architectural drawings, tender specifications, and contractor commercial data with bank-grade confidentiality and strict non-disclosure under the UK Data Protection Act 2018.
             </p>
           </div>

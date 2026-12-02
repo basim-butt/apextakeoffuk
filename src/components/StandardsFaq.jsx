@@ -18,7 +18,7 @@ export default function StandardsFaq() {
     },
     {
       q: 'How are your BCIS rates and regional adjustments calculated?',
-      a: 'Our pricing database integrates quarterly BCIS (Building Cost Information Service) location factors. A project in Central London has significantly different labor rates, congestion costs, and access considerations compared to one in Manchester, Birmingham, or Glasgow. We apply zip-code / postcode specific labor indices and live UK material supplier quotes.',
+      a: 'Our pricing database integrates quarterly BCIS (Building Cost Information Service) location factors. A project in Central London has significantly different labour rates, congestion costs, and access considerations compared to one in Manchester, Birmingham, or Glasgow. We apply postcode-specific labour indices and live UK material supplier quotes.',
     },
     {
       q: 'In what format will I receive my deliverables?',

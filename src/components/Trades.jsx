@@ -4,7 +4,7 @@ export default function Trades() {
   const pillars = [
     {
       icon: '🚜',
-      divTag: 'NRM2 GROUP 1 / CESMM4',
+      divTag: 'NRM2 SEC 5–10 / CESMM4',
       title: 'Groundworks & Civils',
       desc: 'Substructure, deep excavations, civil engineering, and infrastructure packages.',
       chips: [
@@ -18,7 +18,7 @@ export default function Trades() {
     },
     {
       icon: '🏗️',
-      divTag: 'NRM2 GROUP 2',
+      divTag: 'NRM2 SEC 11–16',
       title: 'Superstructure & Frame',
       desc: 'Heavy structural cores, loadbearing masonry, and structural framing elements.',
       chips: [
@@ -32,7 +32,7 @@ export default function Trades() {
     },
     {
       icon: '🏢',
-      divTag: 'NRM2 GROUP 3',
+      divTag: 'NRM2 SEC 17–21, 23, 27',
       title: 'Envelope & Roofing',
       desc: 'Exterior facade systems, architectural cladding, and weathering enclosures.',
       chips: [
@@ -46,7 +46,7 @@ export default function Trades() {
     },
     {
       icon: '🎨',
-      divTag: 'NRM2 GROUP 4',
+      divTag: 'NRM2 SEC 20, 22, 28–30',
       title: 'Architectural Fit-Out',
       desc: 'Complete commercial Cat A & Cat B interiors, drylining, and decorative finishes.',
       chips: [
@@ -115,7 +115,7 @@ export default function Trades() {
           <span className="dot-sep">•</span>
           <span>✓ Main Contractor Turnkey Packages</span>
           <span className="dot-sep">•</span>
-          <span>✓ Full M&E / MEP Packages Included (NRM2 Group 5)</span>
+          <span>✓ Full M&E / MEP Packages Included (NRM2 Sec 38–41)</span>
         </div>
       </div>
     </section>

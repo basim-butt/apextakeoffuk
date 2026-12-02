@@ -139,13 +139,13 @@ export default function WhyUsPage() {
             </p>
           </div>
 
-          <div className="why-pillars-grid">
+          <div className="pillars-grid">
             {pillars.map((p) => (
-              <div className="why-pillar-card" key={p.num}>
-                <span className="why-pillar-num">{p.num}</span>
-                <h3 className="why-pillar-title">{p.title}</h3>
-                <h4 className="why-pillar-sub">{p.subtitle}</h4>
-                <p className="why-pillar-desc">{p.desc}</p>
+              <div className="pillar-card" key={p.num}>
+                <span className="pillar-num">{p.num}</span>
+                <h3 className="pillar-title">{p.title}</h3>
+                <h4 className="pillar-subtitle">{p.subtitle}</h4>
+                <p className="pillar-desc">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -165,8 +165,8 @@ export default function WhyUsPage() {
             </p>
           </div>
 
-          <div className="comparison-table-wrapper">
-            <table className="comparison-table">
+          <div className="specs-table-container">
+            <table className="specs-table comparison-table">
               <thead>
                 <tr>
                   <th>Capability / Metric</th>

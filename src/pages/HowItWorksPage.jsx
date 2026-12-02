@@ -136,24 +136,21 @@ export default function HowItWorksPage() {
           </div>
 
           <div className="workflow-steps-vertical">
-            {steps.map((s, index) => (
+            {steps.map((s) => (
               <div className="workflow-step-card" key={s.step}>
-                <div className="workflow-step-aside">
-                  <div className="workflow-step-circle">{s.step}</div>
-                  {index < steps.length - 1 && <div className="workflow-step-connector" />}
+                <div className="workflow-step-num-col">
+                  <div className="workflow-number-badge">{s.step}</div>
+                  <span className="workflow-timeline-pill">{s.timeframe}</span>
                 </div>
 
-                <div className="workflow-step-main">
-                  <div className="workflow-step-meta">
-                    <span className="timeframe-tag">⏱ {s.timeframe}</span>
-                  </div>
+                <div className="workflow-step-content-col">
                   <h3 className="workflow-step-title">{s.title}</h3>
                   <p className="workflow-step-subtitle">{s.subtitle}</p>
-                  <p className="workflow-step-desc">{s.description}</p>
+                  <p className="workflow-step-body">{s.description}</p>
 
-                  <div className="workflow-step-details">
-                    <h4 className="workflow-subhead">Key Inclusions at This Stage:</h4>
-                    <ul className="workflow-bullets">
+                  <div>
+                    <h4 className="workflow-step-details-heading">Key Inclusions at This Stage:</h4>
+                    <ul className="workflow-step-list">
                       {s.details.map((d, i) => (
                         <li key={i}>{d}</li>
                       ))}
@@ -182,7 +179,7 @@ export default function HowItWorksPage() {
           <div className="software-grid">
             {softwareStack.map((tool, i) => (
               <div className="software-card" key={i}>
-                <div className="software-category-tag">{tool.category}</div>
+                <div className="software-category">{tool.category}</div>
                 <h3 className="software-name">{tool.name}</h3>
                 <p className="software-desc">{tool.desc}</p>
               </div>
@@ -201,7 +198,7 @@ export default function HowItWorksPage() {
             </h2>
           </div>
 
-          <div className="faq-grid-2">
+          <div className="faq-accordion-list">
             {faqs.map((faq, i) => (
               <div className="faq-item-card" key={i}>
                 <h4 className="faq-question">❓ {faq.q}</h4>

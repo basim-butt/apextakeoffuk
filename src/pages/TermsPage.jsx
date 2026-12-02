@@ -12,9 +12,9 @@ export default function TermsPage() {
             <span className="breadcrumb-current">Terms &amp; RICS Standards</span>
           </nav>
           <div className="subpage-hero-content">
-            <span className="subpage-badge">Professional Standards</span>
+            <span className="section-tag">Professional Standards</span>
             <h1 className="subpage-hero-title">Terms of Service &amp; RICS Measurement Standards</h1>
-            <p className="subpage-hero-subtitle">
+            <p className="subpage-hero-desc">
               Professional guidelines, RICS NRM2 classification rules, BCIS regional cost calibration principles, and deliverables specifications governing all estimating engagements with Apex Takeoff UK.
             </p>
           </div>
@@ -46,15 +46,15 @@ export default function TermsPage() {
               2. RICS NRM2 Measurement Standards Compliance
             </h2>
             <p style={{ color: '#334155', marginBottom: '14px' }}>
-              Unless agreed otherwise in writing, all Bills of Quantities and material takeoff schedules are prepared in strict accordance with the <strong>Royal Institution of Chartered Surveyors (RICS) New Rules of Measurement 2 (NRM2)</strong>:
+              Unless agreed otherwise in writing, all Bills of Quantities and material takeoff schedules are prepared in strict accordance with the <strong>Royal Institution of Chartered Surveyors (RICS) New Rules of Measurement 2 (NRM2)</strong> Work Sections (and NRM1 Elemental Groups where pre-tender cost planning is requested):
             </p>
             <ul style={{ color: '#334155', paddingLeft: '22px', marginBottom: '18px' }}>
-              <li><strong>Group 1:</strong> Substructure, reduced level excavation, basement retaining walls, piling, and underground drainage.</li>
-              <li><strong>Group 2:</strong> In-situ concrete, suspended slabs, post-tensioned decks, and reinforced concrete frames.</li>
-              <li><strong>Group 3:</strong> Structural steel frames, composite metal decking, purlins, and architectural metalwork.</li>
-              <li><strong>Group 4:</strong> External envelope, facing brickwork, blockwork, cavity insulation, curtain walling, rainscreens, roofing, drylining, and internal finishes.</li>
-              <li><strong>Group 5:</strong> Mechanical, electrical, and public health (MEP) building services.</li>
-              <li><strong>Group 8:</strong> External works, hard landscaping, paving, boundary enclosures, and Section 278 highway works.</li>
+              <li><strong>Work Sections 5–10 &amp; 34:</strong> Excavating and filling, ground remediation, piling, underpinning, diaphragm walls, and below-ground drainage.</li>
+              <li><strong>Work Sections 11–13:</strong> In-situ concrete works, precast/composite concrete, suspended slabs, post-tensioned decks, and RC frames.</li>
+              <li><strong>Work Sections 15 &amp; 26:</strong> Structural metalwork, composite metal decking, purlins, and architectural secondary metalwork.</li>
+              <li><strong>Work Sections 14, 17–21, 23, 27–31:</strong> Masonry, sheet and tile/slate roofing, waterproofing, cladding, curtain walling, glazing, proprietary partitions, suspended ceilings, drylining, and internal finishes.</li>
+              <li><strong>Work Sections 38–41:</strong> Mechanical services, electrical services, transportation, and builder&apos;s work in connection with M&amp;E.</li>
+              <li><strong>Work Sections 35–37:</strong> Site works, paving, fencing, soft landscaping, and Section 278 highway works.</li>
             </ul>
 
             <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: '#0b1a30', marginTop: '28px', marginBottom: '12px' }}>

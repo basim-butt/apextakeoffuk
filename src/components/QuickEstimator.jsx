@@ -1,14 +1,18 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 export default function QuickEstimator() {
   const [projectType, setProjectType] = useState('commercial')
   const [measurementStandard, setMeasurementStandard] = useState('nrm2')
+  const navigate = useNavigate()
 
   const scrollToQuote = () => {
     const el = document.getElementById('quote')
     if (el) {
       const top = el.getBoundingClientRect().top + window.scrollY - 80
       window.scrollTo({ top, behavior: 'smooth' })
+    } else {
+      navigate('/contact')
     }
   }
 

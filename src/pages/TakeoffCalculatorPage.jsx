@@ -138,42 +138,40 @@ export default function TakeoffCalculatorPage() {
               </div>
             </div>
 
-            <div className="calc-results-panel">
-              <div className="calc-result-metric">
-                <span className="metric-tag">Indicative Construction Benchmark</span>
-                <span className="metric-primary-value">£{estimatedTotalCost.toLocaleString('en-GB')}</span>
-                <span className="metric-secondary-info">
+            <div className="calc-results-display">
+              <div className="calc-result-item highlight">
+                <span className="calc-result-label">Indicative Construction Benchmark</span>
+                <span className="calc-result-value font-bold">£{estimatedTotalCost.toLocaleString('en-GB')}</span>
+                <span className="calc-footnote">
                   ~£{Math.round(currentRate.baseRate * currentRegion.factor).toLocaleString('en-GB')}/m² GIFA (Subject to design specs)
                 </span>
               </div>
 
-              <div className="calc-breakdown-row">
-                <div className="breakdown-stat">
-                  <span className="stat-label">BCIS Regional Factor:</span>
-                  <span className="stat-value">{currentRegion.factor}x</span>
-                </div>
-                <div className="breakdown-stat">
-                  <span className="stat-label">Benchmark Trades Wage:</span>
-                  <span className="stat-value">{currentRegion.baseLabor}</span>
-                </div>
-                <div className="breakdown-stat">
-                  <span className="stat-label">Takeoff Turnaround:</span>
-                  <span className="stat-value text-red">{currentRate.turnaround}</span>
-                </div>
-                <div className="breakdown-stat">
-                  <span className="stat-label">Standard Protocol:</span>
-                  <span className="stat-value">RICS NRM2</span>
-                </div>
+              <div className="calc-result-item">
+                <span className="calc-result-label">BCIS Regional Factor</span>
+                <span className="calc-result-value">{currentRegion.factor}x</span>
               </div>
+              <div className="calc-result-item">
+                <span className="calc-result-label">Benchmark Trades Wage</span>
+                <span className="calc-result-value">{currentRegion.baseLabor}</span>
+              </div>
+              <div className="calc-result-item">
+                <span className="calc-result-label">Takeoff Turnaround</span>
+                <span className="calc-result-value text-red">{currentRate.turnaround}</span>
+              </div>
+              <div className="calc-result-item">
+                <span className="calc-result-label">Standard Protocol</span>
+                <span className="calc-result-value">RICS NRM2</span>
+              </div>
+            </div>
 
-              <div className="calc-cta-bar">
-                <p>
-                  <strong>Ready for a firm project proposal?</strong> Upload your architectural drawings and specifications for an exact line-item Bill of Quantities quote.
-                </p>
-                <Link to="/contact" className="btn btn-red btn-md">
-                  Submit Plans for Fee Proposal →
-                </Link>
-              </div>
+            <div className="calc-cta-bar">
+              <p className="calc-footnote" style={{ margin: 0 }}>
+                <strong>Ready for a firm project proposal?</strong> Upload your architectural drawings and specifications for an exact line-item Bill of Quantities quote.
+              </p>
+              <Link to="/contact" className="btn btn-red btn-md">
+                Submit Plans for Fee Proposal →
+              </Link>
             </div>
           </div>
         </div>

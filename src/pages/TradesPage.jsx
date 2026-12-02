@@ -7,7 +7,7 @@ export default function TradesPage() {
   const tradeGroups = [
     {
       id: 'groundworks',
-      groupCode: 'NRM2 Group 1 & CESMM4',
+      groupCode: 'NRM2 Sec 5–10 & 34 / CESMM4',
       name: 'Groundworks, Civils & Drainage',
       icon: '🚜',
       units: ['m³ (Bulk Excavation & Fill)', 'm² (Geotextiles & Sub-base)', 'm (Drainage Runs & Trenches)', 'nr (Manholes & Piles)'],
@@ -23,7 +23,7 @@ export default function TradesPage() {
     },
     {
       id: 'rc-frame',
-      groupCode: 'NRM2 Group 2',
+      groupCode: 'NRM2 Sections 11–13',
       name: 'Substructure & In-situ Concrete Frames',
       icon: '🧱',
       units: ['m³ (Ready-Mix Concrete Volume)', 't (High-Yield Rebar Tonnage)', 'm² (Formwork Contact Area)', 'm² (Power-Floated Slabs)'],
@@ -39,7 +39,7 @@ export default function TradesPage() {
     },
     {
       id: 'steelwork',
-      groupCode: 'NRM2 Group 3',
+      groupCode: 'NRM2 Sections 15 & 26',
       name: 'Structural Steelwork & Metalwork',
       icon: '⚙️',
       units: ['t (Fabricated Steel Tonnage)', 'm² (Composite Metal Decking)', 'm (Purlins & Side Rails)', 'nr (Base Plates & Bolts)'],
@@ -55,7 +55,7 @@ export default function TradesPage() {
     },
     {
       id: 'masonry',
-      groupCode: 'NRM2 Group 4',
+      groupCode: 'NRM2 Section 14',
       name: 'Masonry, Brickwork & Blockwork',
       icon: '🧱',
       units: ['m² (Half-Brick Face Area)', 'm² (Blockwork Wall Area)', 'm (DPC & Cavity Trays)', 'nr (Lintels & Windposts)'],
@@ -71,7 +71,7 @@ export default function TradesPage() {
     },
     {
       id: 'facades',
-      groupCode: 'NRM2 Group 4',
+      groupCode: 'NRM2 Sections 21, 23 & 27',
       name: 'Facades, Cladding & Curtain Walling',
       icon: '🏢',
       units: ['m² (Cladding & Glazing Area)', 'm (Aluminium Flashings & Cills)', 'm (Fire Cavity Barriers)', 'nr (Doors & Louvres)'],
@@ -87,7 +87,7 @@ export default function TradesPage() {
     },
     {
       id: 'roofing',
-      groupCode: 'NRM2 Group 4',
+      groupCode: 'NRM2 Sections 17–19',
       name: 'Commercial Roofing & Waterproofing',
       icon: '🏠',
       units: ['m² (Roof Surface Area)', 'm (Eaves, Ridges & Valleys)', 'm (Parapet Flashings)', 'nr (Rooflights & Outlets)'],
@@ -103,7 +103,7 @@ export default function TradesPage() {
     },
     {
       id: 'fitout',
-      groupCode: 'NRM2 Group 4',
+      groupCode: 'NRM2 Sections 20, 24, 28–30',
       name: 'Drylining, Partitions & Ceilings',
       icon: '🪚',
       units: ['m² (Partitions & Ceilings)', 'm (Deflection Heads & Trims)', 'm² (Plaster Skim)', 'nr (Internal Doorsets)'],
@@ -119,7 +119,7 @@ export default function TradesPage() {
     },
     {
       id: 'mep',
-      groupCode: 'NRM2 Group 5',
+      groupCode: 'NRM2 Sections 38–41',
       name: 'M&E / MEP Building Services',
       icon: '⚡',
       units: ['m (Pipework & Ductwork Runs)', 'm (Cable Tray & Trunking)', 'nr (Luminaires & Outlets)', 'nr (AHUs, Pumps & VRF)'],
@@ -135,7 +135,7 @@ export default function TradesPage() {
     },
     {
       id: 'external-works',
-      groupCode: 'NRM2 Group 8',
+      groupCode: 'NRM2 Sections 35–37',
       name: 'External Works, Hard Landscaping & Civils',
       icon: '🌳',
       units: ['m² (Paving & Surfacing Area)', 'm (Kerbs, Edgings & Channels)', 'm (Boundary Fencing & Walls)', 'nr (Bollards & Street Furniture)'],
@@ -200,7 +200,7 @@ export default function TradesPage() {
           </div>
 
           {/* Trade Filter Tabs */}
-          <div className="trade-filter-nav">
+          <div className="trades-filter-bar mb-40">
             <button
               className={`trade-filter-btn ${selectedGroup === 'all' ? 'active' : ''}`}
               onClick={() => setSelectedGroup('all')}
@@ -219,25 +219,25 @@ export default function TradesPage() {
           </div>
 
           {/* Trade Cards Grid */}
-          <div className="trade-detail-grid">
+          <div className="trades-cards-grid">
             {filteredGroups.map((trade) => (
-              <div className="trade-card-deep" key={trade.id} id={trade.id}>
-                <div className="trade-card-header">
-                  <div className="trade-card-icon">{trade.icon}</div>
-                  <div className="trade-card-title-wrap">
-                    <span className="trade-group-badge">{trade.groupCode}</span>
-                    <h3 className="trade-card-name">{trade.name}</h3>
+              <div className="trade-scope-card" key={trade.id} id={trade.id}>
+                <div className="trade-card-top">
+                  <div className="trade-icon-large">{trade.icon}</div>
+                  <div>
+                    <span className="trade-division-pill">{trade.groupCode}</span>
+                    <h3 className="trade-card-title">{trade.name}</h3>
                   </div>
                 </div>
 
                 <p className="trade-card-desc">{trade.description}</p>
 
                 {/* Units Row */}
-                <div className="trade-units-block">
-                  <span className="units-label">Measurement Units (UK Standard):</span>
-                  <div className="units-pills">
+                <div className="trade-units-box">
+                  <span className="trade-units-label">Measurement Units (UK Standard):</span>
+                  <div className="trade-units-tags">
                     {trade.units.map((u, i) => (
-                      <span className="unit-pill" key={i}>
+                      <span className="unit-tag" key={i}>
                         {u}
                       </span>
                     ))}
@@ -246,15 +246,15 @@ export default function TradesPage() {
 
                 {/* Scope Items */}
                 <div className="trade-items-block">
-                  <h4 className="trade-items-heading">Standard Measured Items:</h4>
-                  <ul className="trade-bullet-list">
+                  <h4 className="trade-items-title">Standard Measured Items:</h4>
+                  <ul className="trade-items-list">
                     {trade.items.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="trade-card-footer">
+                <div>
                   <Link to="/contact" className="btn btn-outline-navy btn-sm">
                     Request {trade.name.split(',')[0]} Takeoff →
                   </Link>
