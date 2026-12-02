@@ -3063,3 +3063,244 @@ button {
 .trade-scope-card .btn {
   width: 100%;
 }
+
+/* Legal & Standards Policy Cards */
+.policy-card,
+.terms-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 42px 46px;
+  box-shadow: 0 4px 20px rgba(11, 26, 48, 0.06);
+  line-height: 1.75;
+}
+
+/* Nested Quick Estimator Bar inside Calculator Page */
+.section .quick-tool-bar {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-md);
+}
+
+.section .quick-tool-bar .container {
+  padding: 0 28px;
+}
+
+.specs-table {
+  min-width: 580px;
+}
+
+/* Comprehensive Mobile View Adjustments */
+@media (max-width: 768px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-desc {
+    font-size: 0.96rem;
+    margin-bottom: 32px;
+  }
+
+  .subpage-hero-desc {
+    font-size: 0.98rem;
+    margin-bottom: 22px;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+
+  .btn-header-cta {
+    white-space: nowrap;
+  }
+
+  .btn-lg {
+    padding: 13px 22px;
+    font-size: 0.95rem;
+  }
+
+  .subpage-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .subpage-hero-actions .btn {
+    width: 100%;
+  }
+
+  .tool-bar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .tool-bar-inputs {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .tool-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+
+  .tool-bar-inputs .btn {
+    width: 100%;
+  }
+
+  .section .quick-tool-bar .container {
+    padding: 0 18px;
+  }
+
+  .contractor-card-wrap {
+    padding: 22px 16px;
+  }
+
+  .contractor-card-title {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 1rem;
+  }
+
+  .contractor-row {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+
+  .calc-controls-grid,
+  .calc-results-display,
+  .software-grid,
+  .methodology-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .calc-results-display {
+    padding: 18px 16px;
+  }
+
+  .calc-cta-bar .btn {
+    width: 100%;
+  }
+
+  .cta-banner-subpage {
+    margin-top: 36px;
+    padding: 26px 18px;
+  }
+
+  .cta-banner-content h3 {
+    font-size: 1.22rem;
+  }
+
+  .cta-banner-subpage .btn {
+    width: 100%;
+  }
+
+  .policy-card,
+  .terms-card {
+    padding: 26px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trades-compact-footer {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+
+  .trades-compact-footer .dot-sep {
+    display: none;
+  }
+
+  .trades-filter-bar {
+    gap: 8px;
+  }
+
+  .trade-filter-btn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  .metrics-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .metric-box {
+    padding: 18px 12px;
+  }
+
+  .metric-val {
+    font-size: 1.65rem;
+  }
+
+  .metric-lbl {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 38px 0;
+  }
+
+  .topbar-inner {
+    gap: 6px;
+  }
+
+  .topbar-link {
+    font-size: 0.68rem;
+  }
+
+  .trade-card-top {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .trade-icon-large {
+    width: 44px;
+    height: 44px;
+    font-size: 1.7rem;
+  }
+
+  .trade-card-title {
+    font-size: 1.1rem;
+  }
+
+  .policy-card,
+  .terms-card {
+    padding: 20px 14px;
+  }
+
+  .faq-item-card {
+    padding: 18px 16px;
+  }
+
+  .faq-question {
+    font-size: 1rem;
+  }
+
+  .mobile-drawer {
+    padding: 18px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .metrics-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}

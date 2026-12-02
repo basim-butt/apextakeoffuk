@@ -23,14 +23,7 @@ export default function PrivacyPolicyPage() {
 
       <section className="section">
         <div className="container" style={{ maxWidth: '900px' }}>
-          <div className="policy-card" style={{
-            background: 'var(--white)',
-            border: '1px solid #e2e8f0',
-            borderRadius: '8px',
-            padding: '42px 46px',
-            boxShadow: '0 4px 20px rgba(11,26,48,0.06)',
-            lineHeight: '1.75'
-          }}>
+          <div className="policy-card">
             <p style={{ fontSize: '0.88rem', color: '#64748b', marginBottom: '24px' }}>
               <strong>Effective Date:</strong> 1 January 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> November 2026 &nbsp;|&nbsp; <strong>Jurisdiction:</strong> England &amp; Wales (UK GDPR)
             </p>
