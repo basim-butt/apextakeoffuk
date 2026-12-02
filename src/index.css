@@ -3051,3 +3051,15 @@ button {
     align-items: flex-start;
   }
 }
+
+.trade-scope-card .btn,
+.service-detail-card .btn {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+  line-height: 1.35;
+}
+
+.trade-scope-card .btn {
+  width: 100%;
+}
