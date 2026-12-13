@@ -701,29 +701,29 @@
             <div class="form-grid-2">
               <div class="form-group">
                 <label class="form-label">Full Name *</label>
-                <input type="text" class="form-control" placeholder="e.g. David Harrison" required />
+                <input type="text" name="name" class="form-control" placeholder="e.g. David Harrison" required />
               </div>
               <div class="form-group">
                 <label class="form-label">Company Name</label>
-                <input type="text" class="form-control" placeholder="e.g. Apex Construction Ltd" />
+                <input type="text" name="Company" class="form-control" placeholder="e.g. Apex Construction Ltd" />
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="form-group">
                 <label class="form-label">Work Email *</label>
-                <input type="email" class="form-control" placeholder="david@contractor.co.uk" required />
+                <input type="email" name="email" class="form-control" placeholder="david@contractor.co.uk" required />
               </div>
               <div class="form-group">
                 <label class="form-label">Contact Telephone</label>
-                <input type="tel" class="form-control" placeholder="+44 7123 456789" />
+                <input type="tel" name="Phone" class="form-control" placeholder="+44 7123 456789" />
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="form-group">
                 <label class="form-label">Project UK Region *</label>
-                <select class="form-control" required>
+                <select name="Project UK Region" class="form-control" required>
                   <option value="">Select UK Region</option>
                   <option>Greater London (Central / City)</option>
                   <option>Greater London (Outer)</option>
@@ -741,7 +741,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Trade / Scope Needed *</label>
-                <select class="form-control">
+                <select name="Package Scope" class="form-control">
                   <option>Full RICS NRM2 Bill of Quantities (Main Contractor)</option>
                   <option>Subcontractor Single-Trade Takeoff</option>
                   <option>Groundworks, Civils & Drainage (CESMM4)</option>
@@ -757,19 +757,19 @@
             <div class="form-group">
               <label class="form-label">Upload Blueprints or Drawings (PDF, ZIP, DWG)</label>
               <div class="file-drop-area">
-                <input type="file"
+                <input type="file" name="attachment"
                   onchange="document.getElementById('fileNameLabel').innerText = 'Selected: ' + this.files[0].name;" />
                 <div class="file-drop-icon">📁</div>
                 <div class="file-drop-text" id="fileNameLabel">
                   <strong>Click to select drawings</strong> or drag files here<br />
-                  <small style="color:#64748b">PDF, ZIP, DWG up to 150MB (or paste link below)</small>
+                  <small style="color:#64748b">PDF, ZIP, DWG up to 5MB direct (or paste Drive / Dropbox link below)</small>
                 </div>
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label">Plan Room Link or Project Notes</label>
-              <input type="text" class="form-control"
+              <input type="text" name="Notes or Plan Link" class="form-control"
                 placeholder="e.g. Dropbox / Google Drive / Procore link, or specific scope instructions..." />
             </div>
 
@@ -919,7 +919,7 @@
       btn.disabled = true;
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 60000);
+      const timer = setTimeout(() => controller.abort(), 120000);
 
       try {
         const formData = new FormData(form);
@@ -927,26 +927,31 @@
         formData.append('_template', 'table');
         formData.append('_captcha', 'false');
 
-        await fetch('https://formsubmit.co/ajax/info@apextakeoff.uk', {
+        const response = await fetch('https://formsubmit.co/ajax/basimoutreach@gmail.com', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: formData,
           signal: controller.signal
         });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !(result.success === true || result.success === 'true')) {
+          throw new Error(result.message || 'Submission failed');
+        }
+
+        alert('Drawings received successfully! Our senior chartered quantity surveying team has commenced review and will email your formal fee proposal within 1-2 hours.');
+        form.reset();
+        const fileLabel = document.getElementById('fileNameLabel');
+        if (fileLabel) {
+          fileLabel.innerHTML = '<strong>Click to select drawings</strong> or drag files here<br /><small style="color:#64748b">PDF, ZIP, DWG up to 5MB direct (or paste Drive / Dropbox link below)</small>';
+        }
       } catch (e) {
-        console.warn('Submission fallback handled:', e);
+        console.error('Submission error:', e);
+        alert(e.message || 'Unable to send form right now. Please email info@apextakeoff.uk directly.');
       } finally {
         clearTimeout(timer);
+        btn.innerText = originalText;
+        btn.disabled = false;
       }
-
-      alert('Drawings received successfully! Our senior chartered quantity surveying team has commenced review and will email your formal fee proposal within 1-2 hours.');
-      form.reset();
-      const fileLabel = document.getElementById('fileNameLabel');
-      if (fileLabel) {
-        fileLabel.innerHTML = '<strong>Click to select drawings</strong> or drag files here<br /><small style="color:#64748b">PDF, ZIP, DWG up to 150MB (or paste link below)</small>';
-      }
-      btn.innerText = originalText;
-      btn.disabled = false;
     }
   </script>
 </body>

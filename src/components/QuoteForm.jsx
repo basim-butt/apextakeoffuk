@@ -30,15 +30,23 @@ export default function QuoteForm() {
   const [fileName, setFileName] = useState(null)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
+    setErrorMsg('')
+
+    if (file && file.size > 5 * 1024 * 1024) {
+      setLoading(false)
+      setErrorMsg('Attached file exceeds the 5MB direct upload limit. Please share a Dropbox / Google Drive / Procore link in the notes field below or email info@apextakeoff.uk directly.')
+      return
+    }
 
     const data = new FormData()
-    data.append('Name', formData.name)
+    data.append('name', formData.name)
     data.append('Company', formData.company || 'Not Specified')
-    data.append('Work Email', formData.email)
+    data.append('email', formData.email)
     data.append('Phone', formData.phone || 'Not Specified')
     data.append('Project UK Region', formData.region)
     data.append('Package Scope', formData.scope)
@@ -46,17 +54,18 @@ export default function QuoteForm() {
     if (file) {
       data.append('attachment', file)
     }
+    data.append('_replyto', formData.email)
     data.append('_subject', `New UK Plan & BOQ Quote Request: ${formData.company || formData.name}`)
     data.append('_template', 'table')
     data.append('_captcha', 'false')
 
-    // Timeout: allow 60 seconds if a file is attached, or 10 seconds for text-only
+    // Timeout: allow up to 120 seconds because FormSubmit mail relay / attachments can take >30s
     const controller = new AbortController()
-    const timeoutDuration = file ? 60000 : 10000
+    const timeoutDuration = 120000
     const timer = setTimeout(() => controller.abort(), timeoutDuration)
 
     try {
-      await fetch('https://formsubmit.co/ajax/info@apextakeoff.uk', {
+      const response = await fetch('https://formsubmit.co/ajax/basimoutreach@gmail.com', {
         method: 'POST',
         headers: {
           Accept: 'application/json',
@@ -64,12 +73,25 @@ export default function QuoteForm() {
         body: data,
         signal: controller.signal,
       })
+
+      const result = await response.json().catch(() => ({}))
+      const isSuccess = response.ok && (result.success === true || result.success === 'true')
+
+      if (!isSuccess) {
+        throw new Error(result.message || `Submission failed (HTTP ${response.status})`)
+      }
+
+      setSubmitted(true)
     } catch (err) {
-      console.warn('Form dispatch handled:', err)
+      console.error('Form dispatch error:', err)
+      setErrorMsg(
+        err.name === 'AbortError'
+          ? 'The submission timed out. If attaching large drawings, please paste a Google Drive / Dropbox link in the notes box or email info@apextakeoff.uk.'
+          : err.message || 'Unable to submit right now. Please try again or email info@apextakeoff.uk directly.'
+      )
     } finally {
       clearTimeout(timer)
       setLoading(false)
-      setSubmitted(true)
     }
   }
 
@@ -140,6 +162,7 @@ export default function QuoteForm() {
                   style={{ marginTop: '16px' }}
                   onClick={() => {
                     setSubmitted(false)
+                    setErrorMsg('')
                     setFormData({
                       name: '',
                       company: '',
@@ -147,7 +170,6 @@ export default function QuoteForm() {
                       phone: '',
                       region: '',
                       scope: 'Full RICS NRM2 Bill of Quantities (Main Contractor)',
-                      deadline: '',
                       notes: '',
                     })
                     setFile(null)
@@ -260,7 +282,7 @@ export default function QuoteForm() {
                         ) : (
                           <>
                             <strong>Click to select drawing files</strong> or drag and drop here<br />
-                            <small style={{ color: '#64748b' }}>PDF, ZIP, DWG up to 150MB (or paste link below)</small>
+                            <small style={{ color: '#64748b' }}>PDF, ZIP, DWG up to 5MB direct (or paste Drive / Dropbox link below)</small>
                           </>
                         )}
                       </div>
@@ -277,6 +299,23 @@ export default function QuoteForm() {
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     />
                   </div>
+
+                  {errorMsg && (
+                    <div
+                      style={{
+                        background: '#fef2f2',
+                        border: '1px solid #fecaca',
+                        color: '#991b1b',
+                        padding: '12px 14px',
+                        borderRadius: '4px',
+                        fontSize: '0.84rem',
+                        marginBottom: '14px',
+                        lineHeight: '1.45',
+                      }}
+                    >
+                      {errorMsg}
+                    </div>
+                  )}
 
                   <button
                     type="submit"
