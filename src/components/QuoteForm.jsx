@@ -37,35 +37,30 @@ export default function QuoteForm() {
     setLoading(true)
     setErrorMsg('')
 
-    if (file && file.size > 5 * 1024 * 1024) {
+    if (file && file.size > 4 * 1024 * 1024) {
       setLoading(false)
-      setErrorMsg('Attached file exceeds the 5MB direct upload limit. Please share a Dropbox / Google Drive / Procore link in the notes field below or email info@apextakeoff.uk directly.')
+      setErrorMsg('Attached file exceeds the 4MB direct upload limit. Please share a Dropbox / Google Drive / Procore link in the notes field below or email info@apextakeoff.uk directly.')
       return
     }
 
     const data = new FormData()
     data.append('name', formData.name)
-    data.append('Company', formData.company || 'Not Specified')
+    data.append('company', formData.company || 'Not Specified')
     data.append('email', formData.email)
-    data.append('Phone', formData.phone || 'Not Specified')
-    data.append('Project UK Region', formData.region)
-    data.append('Package Scope', formData.scope)
-    data.append('Notes or Plan Link', formData.notes || 'None')
+    data.append('phone', formData.phone || 'Not Specified')
+    data.append('region', formData.region)
+    data.append('scope', formData.scope)
+    data.append('notes', formData.notes || 'None')
     if (file) {
       data.append('attachment', file)
     }
-    data.append('_replyto', formData.email)
-    data.append('_subject', `New UK Plan & BOQ Quote Request: ${formData.company || formData.name}`)
-    data.append('_template', 'table')
-    data.append('_captcha', 'false')
 
-    // Timeout: allow up to 120 seconds because FormSubmit mail relay / attachments can take >30s
     const controller = new AbortController()
-    const timeoutDuration = 120000
+    const timeoutDuration = 30000
     const timer = setTimeout(() => controller.abort(), timeoutDuration)
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/basimoutreach@gmail.com', {
+      const response = await fetch('/api/quote', {
         method: 'POST',
         headers: {
           Accept: 'application/json',
@@ -282,7 +277,7 @@ export default function QuoteForm() {
                         ) : (
                           <>
                             <strong>Click to select drawing files</strong> or drag and drop here<br />
-                            <small style={{ color: '#64748b' }}>PDF, ZIP, DWG up to 5MB direct (or paste Drive / Dropbox link below)</small>
+                            <small style={{ color: '#64748b' }}>PDF, ZIP, DWG up to 4MB direct (or paste Drive / Dropbox link below)</small>
                           </>
                         )}
                       </div>

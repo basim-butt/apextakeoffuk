@@ -762,7 +762,7 @@
                 <div class="file-drop-icon">📁</div>
                 <div class="file-drop-text" id="fileNameLabel">
                   <strong>Click to select drawings</strong> or drag files here<br />
-                  <small style="color:#64748b">PDF, ZIP, DWG up to 5MB direct (or paste Drive / Dropbox link below)</small>
+                  <small style="color:#64748b">PDF, ZIP, DWG up to 4MB direct (or paste Drive / Dropbox link below)</small>
                 </div>
               </div>
             </div>
@@ -919,15 +919,13 @@
       btn.disabled = true;
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 120000);
+      const timer = setTimeout(() => controller.abort(), 30000);
 
       try {
         const formData = new FormData(form);
-        formData.append('_subject', 'New UK Plan & BOQ Quote Request from Website');
-        formData.append('_template', 'table');
-        formData.append('_captcha', 'false');
+        const endpoint = window.location.protocol === 'file:' ? 'https://apextakeoff.uk/api/quote' : '/api/quote';
 
-        const response = await fetch('https://formsubmit.co/ajax/basimoutreach@gmail.com', {
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: formData,
@@ -942,7 +940,7 @@
         form.reset();
         const fileLabel = document.getElementById('fileNameLabel');
         if (fileLabel) {
-          fileLabel.innerHTML = '<strong>Click to select drawings</strong> or drag files here<br /><small style="color:#64748b">PDF, ZIP, DWG up to 5MB direct (or paste Drive / Dropbox link below)</small>';
+          fileLabel.innerHTML = '<strong>Click to select drawings</strong> or drag files here<br /><small style="color:#64748b">PDF, ZIP, DWG up to 4MB direct (or paste Drive / Dropbox link below)</small>';
         }
       } catch (e) {
         console.error('Submission error:', e);
